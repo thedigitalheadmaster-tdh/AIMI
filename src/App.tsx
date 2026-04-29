@@ -6,6 +6,13 @@ import { IOCIntelligenceFeed } from '@/pages/operations/IOCIntelligenceFeed'
 import { HITLGovernance } from '@/pages/operations/HITLGovernance'
 import { DefenseDepth } from '@/pages/operations/DefenseDepth'
 import { AgentPerformance } from '@/pages/operations/AgentPerformance'
+import { IntegrationsDashboard } from '@/pages/settings/IntegrationsDashboard'
+import { SubscriptionManagement } from '@/pages/saas/SubscriptionManagement'
+import { UsageDashboard } from '@/pages/saas/UsageDashboard'
+import { BillingInvoices } from '@/pages/saas/BillingInvoices'
+import { TeamUsers } from '@/pages/saas/TeamUsers'
+import { OrganizationSettings } from '@/pages/saas/OrganizationSettings'
+import { PricingPage } from '@/pages/saas/PricingPage'
 
 function App() {
   return (
@@ -17,6 +24,13 @@ function App() {
           <Route path="operations/hitl" element={<HITLGovernance />} />
           <Route path="operations/defense" element={<DefenseDepth />} />
           <Route path="operations/performance" element={<AgentPerformance />} />
+          <Route path="settings/integrations" element={<IntegrationsDashboard />} />
+          <Route path="saas/subscription" element={<SubscriptionManagement />} />
+          <Route path="saas/usage" element={<UsageDashboard />} />
+          <Route path="saas/billing" element={<BillingInvoices />} />
+          <Route path="saas/team" element={<TeamUsers />} />
+          <Route path="saas/organization" element={<OrganizationSettings />} />
+          <Route path="saas/pricing" element={<PricingPage />} />
           <Route index element={
             <div className="flex items-center justify-center h-screen">
               <div className="text-center">
