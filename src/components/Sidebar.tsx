@@ -21,7 +21,7 @@ const navItems = [
   { id: 'pricing', name: 'Pricing', path: '/saas/pricing', icon: DollarSign, category: 'SaaS' },
 ]
 
-export function Sidebar() {
+export function Sidebar({ className = '' }: { className?: string }) {
   const [expanded, setExpanded] = useState(false)
   const navigate = useNavigate()
   const location = useLocation()
@@ -29,7 +29,7 @@ export function Sidebar() {
   return (
     <TooltipProvider delayDuration={200}>
       <aside 
-        className={`fixed left-0 top-0 bottom-0 border-r border-border bg-card/50 backdrop-blur transition-all duration-300 z-50 ${
+        className={`fixed left-0 top-0 bottom-0 border-r border-border bg-card/50 backdrop-blur transition-all duration-300 z-50 ${className} ${
           expanded ? 'w-56' : 'w-12'
         }`}
       >

@@ -78,3 +78,13 @@
   background: linear-gradient(90deg, transparent, #22C55E, transparent);
   animation: scan-line 2s linear infinite;
 }
+
+@media (max-width: 768px) {
+  .sidebar-desktop {
+    display: none;
+  }
+  
+  .main-content-mobile {
+    padding-left: 0 !important;
+  }
+}
