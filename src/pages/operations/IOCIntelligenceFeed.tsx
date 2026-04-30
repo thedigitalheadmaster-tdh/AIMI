@@ -3,14 +3,10 @@ import { mockIOCs } from '@/data/mock-iocs'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Table, TableHeader, TableBody, TableHead, TableRow, TableCell } from '@/components/ui/table'
 
 type ScoreFilter = 'all' | 'clean' | 'suspicious' | 'malicious'
-
-function getScoreColor(score: number): string {
-  if (score <= 30) return 'text-green-500'
-  if (score <= 60) return 'text-yellow-500'
-  return 'text-red-500'
-}
 
 function getScoreLabel(score: number): string {
   if (score <= 30) return 'Clean'
@@ -88,43 +84,44 @@ export function IOCIntelligenceFeed() {
           <CardTitle>IOCs ({filteredIOCs.length})</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
-              <thead>
-                <tr className="border-b border-border">
-                  <th className="text-left py-2 px-3 font-medium">Type</th>
-                  <th className="text-left py-2 px-3 font-medium">Value</th>
-                  <th className="text-left py-2 px-3 font-medium">Score</th>
-                  <th className="text-left py-2 px-3 font-medium">Source</th>
-                  <th className="text-left py-2 px-3 font-medium">Description</th>
-                  <th className="text-left py-2 px-3 font-medium">Timestamp</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredIOCs.map(ioc => (
-                  <tr key={ioc.id} className="border-b border-border hover:bg-muted/50">
-                    <td className="py-2 px-3">
-                      <span className="uppercase font-mono text-xs bg-muted px-2 py-1 rounded">
-                        {ioc.type}
-                      </span>
-                    </td>
-                    <td className="py-2 px-3 font-mono text-xs">{ioc.value}</td>
-                    <td className="py-2 px-3">
-                      <div className="flex items-center gap-2">
-                        <span className={`font-bold ${getScoreColor(ioc.score)}`}>{ioc.score}</span>
-                        <span className={`text-xs ${getScoreColor(ioc.score)}`}>({getScoreLabel(ioc.score)})</span>
-                      </div>
-                    </td>
-                    <td className="py-2 px-3">{ioc.source}</td>
-                    <td className="py-2 px-3 text-muted-foreground">{ioc.description}</td>
-                    <td className="py-2 px-3 text-muted-foreground text-xs">
-                      {ioc.timestamp.toLocaleString()}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Type</TableHead>
+                <TableHead>Value</TableHead>
+                <TableHead>Score</TableHead>
+                <TableHead>Source</TableHead>
+                <TableHead>Description</TableHead>
+                <TableHead>Timestamp</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {filteredIOCs.map(ioc => (
+                <TableRow key={ioc.id}>
+                  <TableCell>
+                    <Badge variant="outline">{ioc.type}</Badge>
+                  </TableCell>
+                  <TableCell className="font-mono text-xs">{ioc.value}</TableCell>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold">{ioc.score}</span>
+                      <Badge variant={
+                        ioc.score <= 30 ? 'success' :
+                        ioc.score <= 60 ? 'warning' : 'destructive'
+                      }>
+                        {getScoreLabel(ioc.score)}
+                      </Badge>
+                    </div>
+                  </TableCell>
+                  <TableCell>{ioc.source}</TableCell>
+                  <TableCell className="text-muted-foreground">{ioc.description}</TableCell>
+                  <TableCell className="text-muted-foreground text-xs">
+                    {ioc.timestamp.toLocaleString()}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </CardContent>
       </Card>
     </div>

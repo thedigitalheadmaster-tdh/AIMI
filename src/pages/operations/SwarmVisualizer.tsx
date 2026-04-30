@@ -1,5 +1,6 @@
 import { SwarmGraph } from '@/components/SwarmGraph'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
 
 export function SwarmVisualizer() {
   return (
@@ -29,8 +30,7 @@ export function SwarmVisualizer() {
           <Card key={team.name} className="bg-card/50 border-border">
             <CardContent className="p-4">
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-3 h-3 rounded-full" style={{ background: team.color }} />
-                <span className="font-mono text-sm">{team.name}</span>
+                <Badge style={{ backgroundColor: team.color, color: '#fff' }}>{team.name}</Badge>
               </div>
               <div className="text-2xl font-bold">{team.count}</div>
               <div className="text-xs text-muted-foreground">agents</div>
