@@ -25,6 +25,20 @@ export default {
           blue: "#06B6D4",
           fraud: "#F97316",
           compliance: "#22C55E",
+        },
+        terminal: {
+          DEFAULT: '#22C55E',
+          glow: '#4ADE80',
+          dim: '#166534'
+        },
+        neon: {
+          purple: '#A855F7',
+          cyan: '#06B6D4',
+          orange: '#F97316'
+        },
+        surface: {
+          elevated: '#1A1A25',
+          overlay: '#121218'
         }
       },
       fontFamily: {

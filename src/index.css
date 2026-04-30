@@ -32,3 +32,15 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 }
+
+.bg-card-gradient {
+  background: linear-gradient(145deg, #1A1A25 0%, #121218 100%);
+}
+
+.glow-terminal {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+}
+
+.glow-primary {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+}
